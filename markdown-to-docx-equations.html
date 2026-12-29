@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Convert Markdown with Math Equations to Word (.docx) — Zero Install | Chat2Office</title>
+  <meta name="description" content="Free local Markdown to Word (.docx) converter with native OMML math equations, styled tables, code blocks & bilingual CJK+Latin fonts. Zero Pandoc CLI required." />
+  <link rel="canonical" href="https://chat2office.doushahelp.win/markdown-to-docx-equations.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chat2office.doushahelp.win/markdown-to-docx-equations.html" />
+  <meta property="og:title" content="Convert Markdown with Math Equations to Word (.docx) — Zero Install | Chat2Office" />
+  <meta property="og:description" content="Free local Markdown to Word (.docx) converter with native OMML math equations, styled tables, code blocks & bilingual CJK+Latin fonts. Zero Pandoc CLI required." />
+  <meta property="og:image" content="https://chat2office.doushahelp.win/assets/screenshot_01_hero_1280x800.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Chat2Office — AI Chat &amp; LaTeX to Editable Word (.docx)" />
+  <meta name="twitter:description" content="100% local converter for editable Word equations (OMML), tables &amp; code. Web App + VS Code + Edge &amp; Firefox." />
+  <meta name="twitter:image" content="https://chat2office.doushahelp.win/assets/screenshot_01_hero_1280x800.png" />
+  <link rel="icon" type="image/png" href="assets/icon128.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Chat2Office",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux, VS Code",
+    "url": "https://chat2office.doushahelp.win/",
+    "description": "Export Markdown, LaTeX equations, tables & AI chats into Microsoft Word (.docx) with genuine editable OMML math equations, clean PDF, and Markdown. 100% local.",
+    "offers": {
+      "@type": "Offer",
+      "price": "9.90",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    :root { --bg:#081c1e; --accent:#0f766e; --teal:#14b8a6; --amber:#f59e0b; --ink:#0f172a; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,sans-serif; background:#f0fdfa; color:var(--ink); line-height:1.5; }
+    header { background:linear-gradient(135deg,#081c1e 0%,#115e59 100%); color:#f1f5f9; padding:28px 20px 36px; }
+    .wrap { max-width:1120px; margin:0 auto; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:22px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; text-decoration:none; color:#fff; }
+    .brand img { width:38px; height:38px; border-radius:9px; }
+    .nav-links { display:flex; gap:16px; flex-wrap:wrap; font-size:13px; }
+    .nav-links a { color:#99f6e4; text-decoration:none; font-weight:600; }
+    h1 { font-size:clamp(26px,4vw,40px); line-height:1.15; margin:0 0 10px; }
+    .lead { font-size:15.5px; color:#ccfbf1; max-width:780px; margin:0 0 18px; }
+    .dist-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
+    .pill { display:inline-flex; align-items:center; padding:6px 12px; border-radius:99px; font-size:12px; font-weight:700; text-decoration:none; }
+    .pill-live { background:#2dd4bf; color:#042f2e; }
+    .pill-ghost { background:rgba(255,255,255,0.12); color:#f0fdfa; border:1px solid rgba(255,255,255,0.22); }
+    .playground { background:#fff; color:#0f172a; border-radius:18px; padding:20px; box-shadow:0 24px 60px rgba(0,0,0,0.35); }
+    .pg-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+    .pg-title { font-weight:800; font-size:16px; }
+    .quota-pill { background:#ccfbf1; color:#115e59; border:1px solid #5eead4; padding:4px 10px; border-radius:99px; font-size:12px; font-weight:700; }
+    .quota-pill.pro { background:#fef3c7; color:#92400e; border-color:#fcd34d; }
+    .pg-grid { display:grid; grid-template-columns:1.2fr 0.8fr; gap:16px; }
+    @media (max-width:860px) { .pg-grid { grid-template-columns:1fr; } }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; align-items:center; }
+    .mini-btn { background:#f1f5f9; border:1px solid #cbd5e1; color:#0f172a; border-radius:7px; padding:5px 10px; font-size:12px; font-weight:700; cursor:pointer; }
+    textarea { width:100%; height:280px; border:1px solid #cbd5e1; border-radius:10px; padding:12px; font-family:"Cascadia Code",Consolas,monospace; font-size:12.5px; line-height:1.48; resize:vertical; background:#f8fafc; color:#0f172a; }
+    .summary-card { background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:10px; }
+    .stat-row { display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:#fff; border:1px solid #e2e8f0; border-radius:8px; font-size:13px; }
+    .stat-row strong { color:#0f766e; font-size:15px; }
+    .pg-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:14px; }
+    .btn { display:inline-block; padding:10px 18px; border-radius:10px; font-weight:700; text-decoration:none; font-size:14px; border:none; cursor:pointer; }
+    .btn-primary { background:#0f766e; color:#fff; }
+    .btn-amber { background:var(--amber); color:#0f172a; }
+    .btn-outline { background:#fff; color:#0f172a; border:1.5px solid #cbd5e1; }
+    details.unlock { margin-top:12px; border-top:1px dashed #cbd5e1; padding-top:10px; font-size:13px; }
+    details.unlock summary { cursor:pointer; font-weight:700; color:#0f766e; }
+    .unlock-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; align-items:center; }
+    .unlock-row input { flex:1; min-width:220px; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; }
+    .toast { position:fixed; bottom:20px; right:20px; background:#042f2e; color:#fff; padding:12px 16px; border-radius:10px; font-size:13px; font-weight:600; box-shadow:0 12px 30px rgba(0,0,0,0.28); z-index:99; max-width:360px; }
+    .toast.err { background:#991b1b; }
+    section { padding:48px 20px; }
+    h2 { font-size:26px; margin:0 0 20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+    .card { background:#fff; border:1px solid #99f6e4; border-radius:14px; padding:20px; }
+    .card h3 { margin:0 0 8px; color:#0f766e; font-size:16.5px; }
+    .card p { margin:0; font-size:14px; color:#475569; }
+    .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+    .price-box { background:#fff; border:2px solid #99f6e4; border-radius:16px; padding:24px; }
+    .price-box.pro { border-color:#0f766e; box-shadow:0 12px 30px rgba(15,118,110,0.12); }
+    .price { font-size:34px; font-weight:800; margin:8px 0; }
+    .price small { font-size:14px; font-weight:600; color:#64748b; }
+    ul { padding-left:18px; color:#475569; font-size:14px; }
+    footer { background:#081c1e; color:#99f6e4; padding:28px 20px; font-size:13px; }
+    footer a { color:#ccfbf1; margin-right:16px; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does it work on academic Chinese + English bilingual drafts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Fonts pair cleanly (Calibri/Segoe UI + Microsoft YaHei) for razor-sharp rendering in Word and WPS Office."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export directly from VS Code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Install Chat2Office (agentpulsestudio.chat2office-docx) from the VS Code Marketplace to right-click any .md file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are code blocks preserved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Fenced code blocks export inside clean shaded monospace panels."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <a class="brand" href="./"><img src="assets/icon128.png" alt="Chat2Office icon" />Chat2Office</a>
+        <nav class="nav-links">
+          <a href="#playground">Live Converter</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="https://slidesnap.doushahelp.win/">SlideSnap (.pptx)</a>
+          <a href="https://tablesnap.doushahelp.win/">TableSnap (.xlsx)</a>
+        </nav>
+      </div>
+      <h1>Markdown + Math Equations to Word (.docx) — Zero Pandoc</h1>
+      <p class="lead">Turn technical notes, lab reports, and research drafts written in Markdown + LaTeX directly into Microsoft Word (.docx) without wrestling with Pandoc templates or broken math plugins.</p>
+      <div class="dist-bar">
+        <a class="pill pill-live" href="https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.chat2office-docx" target="_blank" rel="noopener">LIVE on VS Code Marketplace</a>
+        <a class="pill pill-ghost" href="https://github.com/lang-d/chat2office/releases" target="_blank" rel="noopener">Download .vsix (Cursor / Windsurf)</a>
+        <span class="pill pill-live" style="background:#34d399;color:#022c22;">LIVE on Microsoft Edge Add-ons</span>
+        <span class="pill pill-ghost">Firefox Extension: In Review</span>
+      </div>
+
+      <div id="playground" class="playground">
+        <div class="pg-head">
+          <div class="pg-title">Instant Word OMML Converter <span style="font-size:12px;color:#64748b;font-weight:600;">100% Local · Zero Prompts Uploaded</span></div>
+          <span id="quotaBadge" class="quota-pill">Free today: 2/2 Word (.docx) exports left</span>
+        </div>
+
+        <div class="pg-grid">
+          <div>
+            <div class="toolbar">
+              <button type="button" id="loadSampleBtn" class="mini-btn">Reset Sample</button>
+              <label class="mini-btn">Open .md File <input type="file" id="uploadMdInput" accept=".md,.markdown,.txt" hidden /></label>
+              <label style="margin-left:auto;font-size:12px;font-weight:700;color:#334155;">Template:
+                <select id="templateSelect" style="padding:4px 8px;border-radius:6px;border:1px solid #cbd5e1;">
+                  <option value="academic">Academic (Free)</option>
+                  <option value="executive">Executive (Pro)</option>
+                  <option value="compact">Compact (Pro)</option>
+                </select>
+              </label>
+            </div>
+            <textarea id="mdInput" aria-label="Markdown and LaTeX input" spellcheck="false"></textarea>
+          </div>
+
+          <div class="summary-card">
+            <strong style="font-size:13.5px;color:#0f766e;">Detected Word Document Structure</strong>
+            <div id="docTitleHint" style="font-size:12px;color:#475569;font-weight:600;"></div>
+            <div id="blockSummary" style="display:flex;flex-direction:column;gap:8px;"></div>
+            <div style="font-size:12px;color:#64748b;background:#ecfdf5;border:1px solid #a7f3d0;padding:8px 10px;border-radius:8px;">
+              Opens natively in <strong>Microsoft Word</strong>, <strong>WPS Office</strong> &amp; <strong>LibreOffice</strong> with editable equations (<code>&lt;m:oMath&gt;</code>), never blurry images.
+            </div>
+          </div>
+        </div>
+
+        <div class="pg-actions">
+          <button type="button" id="downloadDocxBtn" class="btn btn-primary">Download Editable Word (.docx)</button>
+          <button type="button" id="openPdfBtn" class="btn btn-outline">Clean Print PDF</button>
+          <button type="button" id="downloadMdBtn" class="btn btn-outline">Markdown (.md)</button>
+          <a id="buyBtnPlayground" class="btn btn-amber" href="https://www.creem.io/product/prod_6ISWKwTudwTnpB5vGsYQwN" target="_blank" rel="noopener noreferrer">Unlock Pro — $9.90</a>
+        </div>
+
+        <details id="unlockDetails" class="unlock">
+          <summary>Already have a Pro License Key? Activate here (works across Web, VS Code &amp; Browser Extensions)</summary>
+          <div class="unlock-row">
+            <input type="text" id="licenseInput" placeholder="Paste your Creem.io license key…" autocomplete="off" />
+            <button type="button" id="activateBtn" class="mini-btn" style="background:#081c1e;color:#fff;padding:8px 14px;">Activate Key</button>
+            <span id="licenseStatus" style="font-size:12px;color:#475569;"></span>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Stop Retyping AI Equations in Microsoft Word</h2>
+      <div class="grid">
+        <div class="card"><h3>Native OMML Equations</h3><p>Fractions, square roots, integrals, summations, Greek letters &amp; matrices become genuine editable Word equations.</p></div>
+        <div class="card"><h3>Tables &amp; Shaded Code</h3><p>Clean bordered Word tables and monospace shaded code blocks render identically across Word &amp; WPS.</p></div>
+        <div class="card"><h3>One Key, Every Surface</h3><p>Same Pro license unlocks this web app, our live VS Code extension, and Edge &amp; Firefox browser extensions.</p></div>
+        <div class="card"><h3>100% Privacy-First Local</h3><p>Your research notes, thesis drafts &amp; AI chats stay completely inside your own device.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" style="background:#ccfbf1;">
+    <div class="wrap">
+      <h2>Simple Pricing — No Subscription Fatigue</h2>
+      <div class="pricing">
+        <div class="price-box">
+          <h3>Free Forever</h3>
+          <div class="price">$0 <small>no login required</small></div>
+          <ul>
+            <li>Unlimited Markdown (.md) &amp; Clean PDF exports</li>
+            <li>2 native-equation Word (.docx) exports/day</li>
+            <li>Academic template included</li>
+          </ul>
+        </div>
+        <div class="price-box pro">
+          <h3>Chat2Office Pro Lifetime</h3>
+          <div class="price">$9.90 <small>one-time USD</small></div>
+          <ul>
+            <li>Unlimited Word (.docx) exports with native OMML math</li>
+            <li>All 3 templates (Academic, Executive, Compact)</li>
+            <li>One key across Web App, VS Code &amp; Browser Extensions</li>
+          </ul>
+          <a id="buyBtnPricing" class="btn btn-amber" href="https://www.creem.io/product/prod_6ISWKwTudwTnpB5vGsYQwN" target="_blank" rel="noopener noreferrer" style="margin-top:8px;">Buy Chat2Office Pro — $9.90</a>
+        </div>
+        <div class="price-box" style="border-color:#081c1e;background:linear-gradient(135deg,#081c1e,#115e59);color:#fff;">
+          <h3 style="color:#fcd34d;">All-Access Pro Suite · Save 34%</h3>
+          <div class="price" style="color:#fff;">$24.90 <small style="color:#99f6e4;">one-time (was $37.70)</small></div>
+          <ul style="color:#f0fdfa;">
+            <li><strong>Chat2Office</strong> (.docx) + <strong>SlideSnap</strong> (.pptx) + <strong>TableSnap</strong> (.xlsx)</li>
+            <li>One lifetime key unlocks all 3 Web Apps, VS Code &amp; Browser Extensions</li>
+            <li>Unlimited local exports forever — zero subscriptions</li>
+          </ul>
+          <a id="buyBundleBtn" class="btn btn-amber" href="https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk" target="_blank" rel="noopener noreferrer" style="margin-top:8px;">Get All 3 Pro Tools — $24.90</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section id="faq" style="padding:36px 20px;"><div class="wrap"><h2 style="font-size:22px;margin:0 0 16px;">Frequently Asked Questions</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;"><div class="card" style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:16px;"><h3 style="margin:0 0 6px;font-size:15.5px;color:#0f172a;">Does it work on academic Chinese + English bilingual drafts?</h3><p style="margin:0;font-size:13.5px;color:#475569;">Yes. Fonts pair cleanly (Calibri/Segoe UI + Microsoft YaHei) for razor-sharp rendering in Word and WPS Office.</p></div><div class="card" style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:16px;"><h3 style="margin:0 0 6px;font-size:15.5px;color:#0f172a;">Can I export directly from VS Code?</h3><p style="margin:0;font-size:13.5px;color:#475569;">Yes. Install Chat2Office (agentpulsestudio.chat2office-docx) from the VS Code Marketplace to right-click any .md file.</p></div><div class="card" style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:16px;"><h3 style="margin:0 0 6px;font-size:15.5px;color:#0f172a;">Are code blocks preserved?</h3><p style="margin:0;font-size:13.5px;color:#475569;">Yes. Fenced code blocks export inside clean shaded monospace panels.</p></div></div></div></section>
+<section id="related-tools" style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:36px 20px;"><div class="wrap"><h2 style="font-size:20px;margin:0 0 12px;">Related Free Local Converters &amp; Guides</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 20px;list-style:none;padding:0;margin:0;font-size:13.5px;"><li><a href="./" style="color:#2563eb;font-weight:700;text-decoration:none;">Chat2Office Home (Live Tool)</a></li><li><a href="latex-to-word-equation.html" style="color:#2563eb;font-weight:600;text-decoration:none;">Free LaTeX to Editable Word Equation (OMML) Converter</a></li><li><a href="chatgpt-to-word-docx.html" style="color:#2563eb;font-weight:600;text-decoration:none;">Export ChatGPT, Claude & Gemini to Editable Word (.docx)</a></li><li><a href="markdown-to-docx-equations.html" style="color:#2563eb;font-weight:600;text-decoration:none;">Markdown + Math Equations to Word (.docx) — Zero Pandoc</a></li><li><a href="deepseek-to-word-zh.html" style="color:#2563eb;font-weight:600;text-decoration:none;">DeepSeek / Kimi / 豆包 一键转可编辑 Word（原生数学公式）</a></li><li><a href="latex-to-word-zh.html" style="color:#2563eb;font-weight:600;text-decoration:none;">LaTeX 公式在线转 Word 原生可编辑公式（OMML）</a></li></ul></div></section>
+  <footer>
+    <div class="wrap">
+      <p>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="refund.html">Refund Policy</a>
+        <a href="https://github.com/lang-d/chat2office/issues" target="_blank" rel="noopener">Support / Issues</a>
+      </p>
+      <p>&copy; 2026 Chat2Office · AgentPulse Studio · Local-first productivity tools.</p>
+    </div>
+  </footer>
+
+  <div id="appToast" class="toast" hidden></div>
+  <script type="module" src="app/web_app.js"></script>
+</body>
+</html>
