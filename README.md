@@ -13,3 +13,11 @@
 - **100% Local**: Zero Pandoc, zero LaTeX install, zero cloud uploads.
 
 [Get Chat2Office Pro Lifetime ($9.90) &rarr;](https://www.creem.io/product/prod_6ISWKwTudwTnpB5vGsYQwN)
+## Install & AgentPulse Ecosystem
+
+- **Microsoft Edge Add-ons (Live)**: https://microsoftedge.microsoft.com/addons/detail/ajikefgbneajdcgdaogkfiflieachjco
+- **VS Code Marketplace**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.chat2office-docx
+- **Live Web App (Free Daily Tier)**: https://chat2office.doushahelp.win/
+- **4-in-1 Offline Portable HTML Suite + CLI**: https://lang-d.github.io/agentpulse-suite/
+- **Zero-Dependency MCP Server (io.github.lang-d/agentpulse-office-mcp)**: https://github.com/lang-d/agentpulse-office-mcp
+- **All-Access Pro Lifetime Bundle ($24.90 one-time — unlocks all 4 tools)**: https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk
