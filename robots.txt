@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chat2office.doushahelp.win/sitemap.xml
