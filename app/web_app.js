@@ -177,7 +177,7 @@ function init() {
     const val = e.target.value;
     if (val !== "academic" && !state.isPro) {
       $("unlockDetails").open = true;
-      toast("Executive & Compact templates unlock with Chat2Office Pro ($9.90 one-time).", true);
+      toast("Executive & Compact templates unlock with Chat2Office Pro ($4.90 one-time).", true);
       e.target.value = "academic";
       selectedTemplate = "academic";
       return;
@@ -189,7 +189,7 @@ function init() {
     const q = canExportDocx(state);
     if (!q.allowed) {
       $("unlockDetails").open = true;
-      toast(`Daily free limit (${FREE_DAILY_DOCX_LIMIT} Word exports) reached. Upgrade to Pro ($9.90) for unlimited exports!`, true);
+      toast(`Daily free limit (${FREE_DAILY_DOCX_LIMIT} Word exports) reached. Upgrade to Pro ($4.90, $3.92 w/ NEWYEAR27) for unlimited exports!`, true);
       return;
     }
     const conv = buildConversation();
@@ -248,9 +248,9 @@ if (document.documentElement.lang === "zh-CN") {
     downloadDocxBtn: "下载可编辑 Word (.docx)",
     openPdfBtn: "纯净论文 PDF",
     downloadMdBtn: "Markdown (.md)",
-    buyBtnPlayground: "解锁 Pro ($9.90)",
-    buyBtnPricing: "购买 Chat2Office Pro — $9.90",
-    buyBundleBtn: "四件套全家桶 — $24.90",
+    buyBtnPlayground: "解锁 Pro ($4.90)",
+    buyBtnPricing: "购买 Chat2Office Pro — $4.90",
+    buyBundleBtn: "六合一套装 — $14.90",
     activateBtn: "激活密钥",
   };
   for (const [id, txt] of Object.entries(m)) { const el = document.getElementById(id); if (el) el.textContent = txt; }
